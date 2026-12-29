@@ -1,0 +1,19 @@
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: node --test
+        working-directory: app
+      - run: node scripts/check-packs.mjs
+      - name: The sample starts without drafts, so the check has to fail
+        run: |
+          node start.mjs ../field-notes
+          if node check.mjs ../field-notes; then echo "The answer is already in the sample."; exit 1; fi

@@ -1,0 +1,8 @@
+{
+  "name": "field-notes",
+  "private": true,
+  "type": "module",
+  "description": "A tiny notebook for people who write outdoors",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" }
+}

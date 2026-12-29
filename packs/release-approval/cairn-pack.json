@@ -1,0 +1,32 @@
+{
+  "format": "cairn-pack",
+  "version": 1,
+  "name": "Release approval",
+  "summary": "For small teams where an agent helps to prepare releases.",
+  "source": {
+    "author": "Cairn for Code",
+    "url": "https://cairnforcode.site/demo",
+    "license": "CC0-1.0"
+  },
+  "items": [
+    {
+      "kind": "rule",
+      "title": "A person approves every release",
+      "decision": "Prepare the release and its notes, then stop. Publish, tag or deploy only after a person says so for that release.",
+      "why": "A release reaches users and is hard to take back."
+    },
+    {
+      "kind": "rule",
+      "title": "Say which checks ran",
+      "decision": "List the checks that ran, the ones that failed and the ones that were skipped before asking for approval.",
+      "why": "Whoever approves needs to know what wasn't tested."
+    },
+    {
+      "kind": "decision",
+      "title": "Every release has a way back",
+      "decision": "Keep the previous version installable, and write down how to return to it before publishing.",
+      "why": "A bad release can be undone in minutes.",
+      "rejected": "Fixing problems only with a newer release"
+    }
+  ]
+}

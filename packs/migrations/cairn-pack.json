@@ -1,0 +1,32 @@
+{
+  "format": "cairn-pack",
+  "version": 1,
+  "name": "Database migrations",
+  "summary": "For projects where a schema change can lose somebody's data.",
+  "source": {
+    "author": "Cairn for Code",
+    "url": "https://cairnforcode.site/demo",
+    "license": "CC0-1.0"
+  },
+  "items": [
+    {
+      "kind": "decision",
+      "title": "Migrations only add",
+      "decision": "A migration adds columns and tables. Removing one takes a later release, after nothing reads it any more.",
+      "why": "The previous version keeps working, so a release can be rolled back.",
+      "rejected": "Renaming or dropping columns in the same release that stops using them"
+    },
+    {
+      "kind": "decision",
+      "title": "Every migration can run twice",
+      "decision": "A migration that ran before does nothing the second time.",
+      "why": "A crash halfway through can be fixed by running it again."
+    },
+    {
+      "kind": "rule",
+      "title": "Ask before a migration deletes data",
+      "decision": "Show the affected tables and ask before writing a migration that deletes or rewrites existing rows.",
+      "why": "Lost data can't be brought back by reverting the code."
+    }
+  ]
+}
