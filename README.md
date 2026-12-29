@@ -17,7 +17,13 @@ You don't need Cairn, an account or an agent for this part. In about five minute
 
 ## Run it without Cairn
 
-You need Node 20 or newer, and Git. Nothing else is installed. Choose **Use this template** or clone this repo, then run this inside it:
+You need Node 20 or newer, and Git. Nothing else is installed. To get your own copy, sign in to GitHub and choose **Use this template**. Or clone this repo, which needs no account:
+
+```bash
+git clone https://github.com/Aman-Tripathi27/cairn-handoff-sample
+```
+
+Then run this inside it:
 
 ```bash
 node start.mjs ../field-notes
